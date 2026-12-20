@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "@heroui/styles/base/base.css" layer(base);
+@import "@heroui/styles/base/scrollbar.css" layer(base);
+@import "@heroui/styles/themes/shared/theme.css";
+@import "@heroui/styles/themes/default/variables.css" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+@import "@heroui/styles/components/label.css" layer(components);
+@import "@heroui/styles/components/color-picker.css" layer(components);
+@import "@heroui/styles/components/color-area.css" layer(components);
+@import "@heroui/styles/components/color-slider.css" layer(components);
+@import "@heroui/styles/components/color-swatch.css" layer(components);
+@import "@heroui/styles/components/color-swatch-picker.css" layer(components);
+@import "@heroui/styles/components/color-field.css" layer(components);
+@import "@fontsource/fira-sans/400.css";
+@import "@fontsource/fira-sans/500.css";
+@import "@fontsource/fira-sans/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fafafa;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #64748b;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --border: #27272a;
+  --input: #3f3f46;
+  --ring: #94a3b8;
+  --destructive: #f87171;
+  --destructive-foreground: #18181b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --animate-shine: shine var(--duration) infinite linear;
+  @keyframes shine {
+  0% {
+    background-position: 0% 0%;
+    }
+  50% {
+    background-position: 100% 100%;
+    }
+  to {
+    background-position: 0% 0%;
+    }
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+}
+
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ring) 55%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.fn-prose p { margin: 0.35rem 0; }
+.fn-prose ul { list-style: disc; padding-left: 1.2rem; margin: 0.35rem 0; }
+.fn-prose ol { list-style: decimal; padding-left: 1.2rem; margin: 0.35rem 0; }
+.fn-prose a { text-decoration: underline; text-underline-offset: 2px; }
+.fn-prose h2, .fn-prose h3 { font-size: 1.02rem; font-weight: 600; margin: 0.7rem 0 0.25rem; }
+.fn-prose blockquote { border-left: 1px solid var(--border); margin: 0.5rem 0; padding-left: 0.75rem; color: var(--muted-foreground); }
+.fn-prose pre, .fn-prose code { font-family: var(--font-mono); font-size: 0.86em; }
+.fn-prose table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.92em; }
+.fn-prose th, .fn-prose td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; vertical-align: top; text-align: left; min-width: 4rem; }
+.fn-prose th { background: var(--muted); font-weight: 600; }
+.fn-prose th p, .fn-prose td p { margin: 0; }
+.fn-prose .tableWrapper { overflow-x: auto; }
+.fn-prose th.selectedCell, .fn-prose td.selectedCell { background: color-mix(in srgb, var(--ring) 14%, transparent); }
+
+.fn-editor { min-height: 9rem; }
+.fn-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
+
+.entry-anchor { scroll-margin-top: 5.5rem; }
+
+@keyframes fn-highlight {
+  from { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+  to { background: transparent; }
+}
+.fn-highlight { animation: fn-highlight 2.4s ease; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-highlight { animation: none; background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+}

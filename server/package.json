@@ -1,0 +1,40 @@
+{
+  "name": "@fieldnotes/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "tsx --test src/__tests__/*.test.ts"
+  },
+  "dependencies": {
+    "@fieldnotes/shared": "*",
+    "archiver": "^7.0.1",
+    "better-sqlite3": "^12.4.1",
+    "cookie": "^1.0.2",
+    "drizzle-orm": "^0.44.5",
+    "express": "^4.21.2",
+    "isomorphic-dompurify": "^2.26.0",
+    "mammoth": "^1.10.0",
+    "multer": "^2.0.2",
+    "pdf-parse": "^1.1.1",
+    "pdfmake": "^0.2.20",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2",
+    "yauzl": "^3.2.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.3",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.10.1",
+    "@types/pdf-parse": "^1.1.5",
+    "@types/turndown": "^5.0.5",
+    "@types/yauzl": "^2.10.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

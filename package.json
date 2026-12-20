@@ -1,0 +1,19 @@
+{
+  "name": "fieldnotes",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c dim,dim \"npm run dev -w @fieldnotes/server\" \"npm run dev -w @fieldnotes/client\"",
+    "build": "npm run build -w @fieldnotes/client",
+    "start": "npm run start -w @fieldnotes/server",
+    "typecheck": "tsc -p server --noEmit && tsc -p client --noEmit",
+    "test": "npm run test -w @fieldnotes/server && npm run test -w @fieldnotes/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
