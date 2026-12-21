@@ -1,125 +1,135 @@
 # FieldNotes
 
-**Version: Alpha 0.1** · [GitHub repository](https://github.com/keithkeekw/fieldnotes) · [LinkedIn](https://www.linkedin.com/in/keithkeekw)
+**Local-first employee review & feedback journal for managers**  
+**Version: Alpha 0.1** · [GitHub](https://github.com/keithkeekw/fieldnotes) · [LinkedIn](https://www.linkedin.com/in/keithkeekw)
 
-FieldNotes is a local-first employee review and feedback journal for managers. It keeps each employee's performance reviews, ticket quality reviews, 1-on-1s, coaching notes, links, and attachments in one clean workspace, with nested follow-up actions and due-date reminders so nothing gets lost.
+FieldNotes helps managers and team leads keep a clear, private record of employee performance and development. Organize reviews, ticket-quality notes, 1-on-1s, feedback, coaching, links, and files in one workspace — with follow-ups, reminders, exports, and optional AI assistance.
 
-## What is this app about?
+Everything runs and stays on your own machine. No cloud account is required.
 
-FieldNotes helps a manager or team lead maintain a lightweight record of employee performance and development:
+## Why FieldNotes?
 
-- **Employee directory** with active/archived views, search, and per-employee records.
-- **Rich entries** for each employee, organized by date, entry type, sentiment, and a required title, with rich-text notes, links, and file attachments (any file type, up to 10 MB each).
-- **Nested follow-ups** under entries, with `Backlog`, `Pending`, `On-Going`, and `Solved` statuses, due dates, links, and attachments.
-- **Command palette** (`Cmd/Ctrl + P`) to search employees, entries, and follow-ups from anywhere.
-- **In-app reminders** for overdue or due-today open follow-ups, shown in the header bell menu.
-- **Configurable entry types** in Settings (create, rename, reorder, recolor, deactivate).
-- **Bulk employee import** from CSV on the Employees page.
-- **Exports** of an employee's record as PDF or Markdown (`.md`), using the current From/To date filters.
-- **Full backup and restore** of the SQLite database and uploaded files from Settings.
-- **Scoped AI assistant** (optional) per employee, powered by DeepSeek or OpenRouter and grounded in that employee's entries, follow-ups, and attachment text. A toggle in Settings → AI turns the assistant on or off; when off, the Ask button is hidden.
-- **About page** from the header info icon, describing the app, its features, and local data privacy.
-- **Update check** against GitHub releases (cached hourly); when a newer release tag exists, the header shows an update indicator linking to the release.
-- **Authentication** with a local passphrase set on first run (single-manager workspace).
+Performance conversations are easier to handle when the details are in one place:
 
-Everything is stored locally on your machine. No external account or cloud service is required (AI is optional and only used if you configure an API key).
+- **Never lose a follow-up** — attach due dates, notes, links, and files to each action item.
+- **See the full picture** — review an employee's history, timeline notes, and open items together.
+- **Stay in control of sensitive data** — records live in a local SQLite database and uploads folder.
+- **Prepare quickly** — export a clean PDF or Markdown record, or ask scoped questions about one employee.
+
+## Features
+
+- **Employee directory** — active/archived views, search, sorting, pagination, and individual or CSV bulk import.
+- **Structured entries** — dated entries with type, required title, sentiment, rich-text notes, links, and attachments (any file type, up to 10 MB each).
+- **Follow-ups** — nested under entries with `Backlog`, `Pending`, `On-Going`, and `Solved` statuses, due dates, notes, links, and attachments. Includes table and Kanban views.
+- **Timeline notes** — add dated short notes from the entry dialog and view them as a timeline inside add/edit and view-entry dialogs.
+- **Reminders** — header bell shows open follow-ups that are overdue or due today.
+- **Search palette** — press `Cmd/Ctrl + P` to find employees, entries, and follow-ups from anywhere.
+- **PDF & Markdown export** — export an employee record using From/To date filters. PDFs include a formatted overview, entries, follow-ups, and timeline.
+- **Customizable workspace** — create, rename, reorder, recolor, and deactivate entry types (with a color picker).
+- **Backup & restore** — download a full ZIP backup of the database and uploads, or restore from a validated backup file.
+- **Optional AI assistant** — ask questions grounded in one employee's entries, follow-ups, timeline, and attachment text using DeepSeek or OpenRouter. Enable/disable it in Settings → AI; when off, the Ask button is hidden.
+- **Update indicator** — checks GitHub releases hourly and shows a header indicator when a newer release exists.
+- **Local authentication** — single-manager workspace protected by a passphrase set on first run.
+- **Light & dark mode** — persisted per browser.
 
 ## Tech Stack
 
-### Frontend
-- React 19 + TypeScript
-- Vite
-- React Router
-- Tailwind CSS 4
-- TanStack Query (server state)
-- shadcn/ui components (Button, Input, Textarea, Checkbox, Select, Dialog, Dropdown Menu, Popover, Label) built on Radix UI primitives
-- TipTap rich-text editor
-- shadcn/ui Command palette (`Cmd/Ctrl + P`), Sonner toasts, lucide-react icons
-- Fonts: Fira Sans (UI) and JetBrains Mono (mono), self-hosted via `@fontsource`
+| Area | Tools |
+| --- | --- |
+| **Frontend** | React 19, TypeScript, Vite, React Router, Tailwind CSS 4, TanStack Query |
+| **UI** | shadcn/ui, Radix UI, TipTap, Streamdown, Lucide, Fira Sans, JetBrains Mono, Magic UI effects |
+| **Backend** | Node.js, Express, Zod |
+| **Database** | SQLite, better-sqlite3, Drizzle ORM |
+| **Documents** | pdfmake, mammoth, pdf-parse, Turndown |
+| **Files & backups** | Multer, Archiver, yauzl |
+| **AI (optional)** | DeepSeek, OpenRouter |
 
-### Backend
-- Node.js + TypeScript
-- Express
-- SQLite via `better-sqlite3` + Drizzle ORM
-- Zod request validation
-- PDF generation and document parsing: `pdfmake`, `mammoth`, `pdf-parse`, `turndown`
-- File uploads with `multer`, ZIP streaming with `archiver`
-- Passphrase/session authentication with hashed credentials and HttpOnly session cookies
+## Project Structure
 
-### Project Structure
 ```text
 fieldnotes/
-├── client/   # React + Vite frontend
-├── server/   # Express API, SQLite database, uploads and exports
-├── shared/   # Shared TypeScript types and constants
-├── docs/     # Product requirements (PRD.md)
-└── data/     # Local database, attachments, and snapshots (created at runtime)
+├── client/      # React + Vite frontend
+├── server/      # Express API, SQLite migrations, uploads, exports
+├── shared/      # Shared TypeScript types and constants
+├── docs/        # Product requirements
+├── server/assets/fonts/  # Embedded PDF fonts (Fira Sans, Inter)
+└── data/        # Local runtime data (git-ignored)
 ```
 
-## How to setup this app
+## Getting Started
 
 ### Prerequisites
-- **Node.js 20.11 or newer** (20 LTS or 22 LTS recommended) because the server uses `import.meta.dirname`.
-- **npm** (bundled with Node.js).
-- macOS, Windows, or Linux.
 
-### 1. Install dependencies
-From the project root:
+- **Node.js 20.11+** (20 LTS or 22 LTS recommended)
+- **npm**
+- macOS, Windows, or Linux
+
+### 1. Install
 
 ```bash
+git clone https://github.com/keithkeekw/fieldnotes.git
+cd fieldnotes
 npm install
 ```
 
-This installs all npm workspaces (`shared`, `server`, `client`) and builds the native `better-sqlite3` dependency for your platform.
-
 ### 2. Run in development
+
 ```bash
 npm run dev
 ```
 
-This starts both processes together:
-- API server at `http://localhost:4173`
-- Vite frontend at `http://localhost:5173` (proxies `/api` to the API server)
-
-Open `http://localhost:5173` in your browser.
+- Frontend: http://localhost:5173
+- API server: http://localhost:4173
 
 ### 3. First-run setup
-1. On first launch you are taken to the login/setup screen.
-2. Create a username and passphrase for the single-manager workspace.
-3. After setup you land on the Employees page and can add employees individually or use **Bulk Add** with a CSV file.
-4. Go to **Settings** to manage entry types, idle timeout, AI provider/API key, and backups.
 
-### 4. Production build (optional)
-Build the frontend and serve it directly from the API server:
+1. Create a username and passphrase for the workspace.
+2. Add employees individually or import them from CSV.
+3. Visit **Settings** to manage entry types, idle timeout, AI provider/API key, and backups.
+
+### Production build
 
 ```bash
 npm run build
 npm start
 ```
 
-Then open `http://localhost:4173`. The server serves the built `client/dist` files and API from the same port.
+Open http://localhost:4173. The API server serves the built frontend and API from one port.
 
-### Configuration (optional)
-No `.env` file is required. The following environment variables can be used if needed:
+## Scripts
+
+```bash
+npm run dev        # Run API + frontend in development
+npm run build      # Build frontend for production
+npm start          # Start the API server
+npm run typecheck  # Type-check server and client
+npm test           # Run server and client tests
+```
+
+## Configuration
+
+No `.env` file is required.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `4173` | Port for the API server |
-| `FIELDNOTES_DATA_DIR` | `./data` | Directory for the SQLite database, uploads, and snapshots |
+| `PORT` | `4173` | API server port |
+| `FIELDNOTES_DATA_DIR` | `./data` | Directory for database, uploads, and snapshots |
 
-### Useful scripts
-```bash
-npm run dev        # Run API + frontend in development
-npm run build      # Build the frontend for production
-npm start          # Start the API server (serves build if present)
-npm run typecheck  # Type-check server and client
-```
+## Where Is My Data Stored?
 
-### Where is my data stored?
-By default in `./data`:
+By default, everything is kept in `./data` on your machine:
+
 - `fieldnotes.db` — SQLite database
 - `uploads/` — uploaded attachments
-- `snapshots/` — pre-restore backup snapshots
-- `secret.key` — local encryption key for stored AI credentials
+- `snapshots/` — automatic safety copies created before restores
+- `secret.key` — local key used to encrypt stored AI credentials
 
-Back up this directory (or use Settings → Backup) to preserve all records.
+`data/` is git-ignored. Back up this folder or use **Settings → Backup** to preserve your records.
+
+## Status
+
+**Alpha 0.1** — core workflows are implemented and tested; expect refinements as the app evolves. The release check only notifies you of newer GitHub releases and links to them; it does not modify your local installation automatically.
+
+## License
+
+See [LICENSE](LICENSE).
